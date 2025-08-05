@@ -1,0 +1,26 @@
+services:
+  rs:
+    image: rs
+    container_name: bbc_rs
+    ports:
+      - 8085:8080
+    depends_on:
+      - pg-rs
+
+  pg-rs:
+    image: postgres:latest
+    container_name: pg-rs
+    environment:
+      POSTGRES_USER: reportserver
+      POSTGRES_PASSWORD: reportserver
+      POSTGRES_DB: reportserver
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./rs/ddl/reportserver-RS5.0.0-6114-schema-PostgreSQL_CREATE.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5555:5432"
+
+volumes:
+  pgdata:
+
+
